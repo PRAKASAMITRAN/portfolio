@@ -35,6 +35,7 @@ export function PortfolioAdminStudio({
   const [loginError, setLoginError] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
   const [uploadingBadgeIdx, setUploadingBadgeIdx] = useState<number | null>(null);
+  const [uploadingResume, setUploadingResume] = useState(false);
 
   // Save state
   const [saving, setSaving] = useState(false);
@@ -126,6 +127,83 @@ export function PortfolioAdminStudio({
       setSaveError('Network error while uploading badge image.');
     } finally {
       setUploadingBadgeIdx(null);
+    }
+  };
+
+  const handleResumeUpload = async (file: File | null) => {
+    if (!file || !data) return;
+    setUploadingResume(true);
+    setSaveError('');
+    setSaveMessage('');
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await fetch('/api/portfolio-admin/resume', {
+        method: 'POST',
+        body: formData,
+      });
+      const json = (await res.json()) as {
+        url?: string;
+        filename?: string;
+        error?: string;
+      };
+      if (!res.ok || !json.url) {
+        setSaveError(json.error ?? 'Resume PDF upload failed.');
+        return;
+      }
+      const updated: PortfolioData = {
+        ...data,
+        profile: {
+          ...data.profile,
+          resumePdfUrl: json.url,
+          resumeFileName: json.filename ?? file.name,
+        },
+      };
+      setData(updated);
+      const saveRes = await fetch('/api/portfolio', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updated),
+      });
+      if (!saveRes.ok) {
+        setSaveError('Resume uploaded, but failed to publish profile link.');
+        return;
+      }
+      setSaveMessage('Resume PDF uploaded & published!');
+      window.setTimeout(() => setSaveMessage(''), 3500);
+    } catch {
+      setSaveError('Network error while uploading resume PDF.');
+    } finally {
+      setUploadingResume(false);
+    }
+  };
+
+  const handleResumeRemove = async () => {
+    if (!data) return;
+    setUploadingResume(true);
+    setSaveError('');
+    try {
+      await fetch('/api/portfolio-admin/resume', { method: 'DELETE' });
+      const updated: PortfolioData = {
+        ...data,
+        profile: {
+          ...data.profile,
+          resumePdfUrl: '',
+          resumeFileName: '',
+        },
+      };
+      setData(updated);
+      await fetch('/api/portfolio', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updated),
+      });
+      setSaveMessage('Reverted to built-in Print Resume');
+      window.setTimeout(() => setSaveMessage(''), 3000);
+    } catch {
+      setSaveError('Failed to remove uploaded resume.');
+    } finally {
+      setUploadingResume(false);
     }
   };
 
@@ -328,6 +406,65 @@ export function PortfolioAdminStudio({
                   />
                 </div>
               ))}
+              <div className="sm:col-span-2 rounded-xl border-2 border-[#102130]/20 bg-white p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#39556C]">
+                      Navbar &ldquo;Resume PDF&rdquo; File
+                    </p>
+                    <p className="mt-0.5 text-xs text-[#39556C]">
+                      {data.profile.resumePdfUrl
+                        ? `Active PDF: ${data.profile.resumeFileName || 'Uploaded Resume.pdf'}`
+                        : 'No custom PDF uploaded yet (currently uses browser Print-to-PDF).'}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {data.profile.resumePdfUrl && (
+                      <>
+                        <a
+                          href={data.profile.resumePdfUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#102130]/30 bg-[#EEF5F9] px-3 py-1.5 font-mono text-xs font-bold text-[#102130] hover:bg-white"
+                        >
+                          <span>Preview PDF</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={handleResumeRemove}
+                          disabled={uploadingResume}
+                          className="inline-flex items-center gap-1 rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 font-mono text-xs font-bold text-red-700 hover:bg-red-100"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          <span>Remove</span>
+                        </button>
+                      </>
+                    )}
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border-2 border-[#102130] bg-[#FFD43B] px-3.5 py-1.5 font-mono text-xs font-bold text-[#102130] shadow-[2px_2px_0px_#102130] transition-transform hover:-translate-y-0.5">
+                      <Upload className="h-3.5 w-3.5" />
+                      <span>
+                        {uploadingResume
+                          ? 'Uploading PDF...'
+                          : data.profile.resumePdfUrl
+                            ? 'Replace Resume PDF'
+                            : 'Upload Resume PDF'}
+                      </span>
+                      <input
+                        type="file"
+                        accept="application/pdf,.pdf"
+                        className="sr-only"
+                        disabled={uploadingResume}
+                        onChange={(e) => {
+                          const file = e.target.files?.[0] ?? null;
+                          void handleResumeUpload(file);
+                          e.currentTarget.value = '';
+                        }}
+                      />
+                    </label>
+                  </div>
+                </div>
+              </div>
             </section>
 
             <section className="rounded-2xl border-2 border-[#102130] bg-[#EEF5F9] p-6 shadow-[6px_6px_0px_#102130] space-y-4">

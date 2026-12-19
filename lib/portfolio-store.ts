@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
   defaultPortfolioData,
@@ -10,7 +10,18 @@ const CONTENT_FILE_PATH = path.join(
   'data',
   'portfolio-content.json'
 );
+const RESUME_PDF_PATH = path.join(
+  process.cwd(),
+  'public',
+  'uploaded-resume.pdf'
+);
 const UPSTASH_KEY = 'portfolio:content:v1';
+const UPSTASH_RESUME_KEY = 'portfolio:resume:pdf:v1';
+
+export interface StoredResumePdf {
+  filename: string;
+  dataBase64: string;
+}
 
 function getUpstashConfig() {
   const url = (
@@ -111,4 +122,84 @@ export async function writePortfolioData(
 
   await writeFile(CONTENT_FILE_PATH, formatted, 'utf8');
   return data;
+}
+
+export async function readResumePdf(): Promise<StoredResumePdf | null> {
+  const upstash = getUpstashConfig();
+  if (upstash) {
+    try {
+      const res = await fetch(`${upstash.url}/get/${UPSTASH_RESUME_KEY}`, {
+        headers: { Authorization: `Bearer ${upstash.token}` },
+        cache: 'no-store',
+      });
+      if (res.ok) {
+        const json = (await res.json()) as { result?: string | null };
+        if (json.result) {
+          const parsed = JSON.parse(json.result) as Partial<StoredResumePdf>;
+          if (parsed?.dataBase64) {
+            return {
+              filename: parsed.filename || 'Prakasa_Mitran_U_Resume.pdf',
+              dataBase64: parsed.dataBase64,
+            };
+          }
+        }
+      }
+    } catch {
+      // Fall back to local file
+    }
+  }
+
+  try {
+    const buf = await readFile(RESUME_PDF_PATH);
+    return {
+      filename: 'Prakasa_Mitran_U_Resume.pdf',
+      dataBase64: buf.toString('base64'),
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function writeResumePdf(
+  pdf: StoredResumePdf
+): Promise<StoredResumePdf> {
+  const upstash = getUpstashConfig();
+  if (upstash) {
+    const res = await fetch(upstash.url, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${upstash.token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(['SET', UPSTASH_RESUME_KEY, JSON.stringify(pdf)]),
+    });
+    if (!res.ok) {
+      throw new Error('Failed to store resume PDF in Upstash Redis');
+    }
+    return pdf;
+  }
+
+  await writeFile(RESUME_PDF_PATH, Buffer.from(pdf.dataBase64, 'base64'));
+  return pdf;
+}
+
+export async function deleteResumePdf(): Promise<void> {
+  const upstash = getUpstashConfig();
+  if (upstash) {
+    await fetch(upstash.url, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${upstash.token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(['DEL', UPSTASH_RESUME_KEY]),
+    });
+    return;
+  }
+
+  try {
+    await unlink(RESUME_PDF_PATH);
+  } catch {
+    // Ignore if file doesn't exist
+  }
 }

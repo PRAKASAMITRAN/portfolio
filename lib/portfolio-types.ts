@@ -33,6 +33,8 @@ export interface PortfolioProfile {
   heroHighlightSubtitle: string;
   heroCollege: string;
   heroYears: string;
+  resumePdfUrl?: string;
+  resumeFileName?: string;
 }
 
 export interface PortfolioData {

@@ -56,8 +56,43 @@ const navLinks = [
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
+  const [resumePdfUrl, setResumePdfUrl] = useState<string>('');
   const clickCountRef = useRef(0);
   const clickTimerRef = useRef<number | null>(null);
+
+  const refreshResumeUrl = async () => {
+    try {
+      const res = await fetch('/api/portfolio', { cache: 'no-store' });
+      if (!res.ok) return;
+      const json = (await res.json()) as {
+        profile?: { resumePdfUrl?: string };
+      };
+      setResumePdfUrl(json.profile?.resumePdfUrl ?? '');
+    } catch {
+      // Fall back to window.print()
+    }
+  };
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const res = await fetch('/api/portfolio', { cache: 'no-store' });
+        if (!res.ok) return;
+        const json = (await res.json()) as {
+          profile?: { resumePdfUrl?: string };
+        };
+        if (active) {
+          setResumePdfUrl(json.profile?.resumePdfUrl ?? '');
+        }
+      } catch {
+        // Fall back to window.print()
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -142,16 +177,30 @@ export function Navbar() {
 
         {/* Right: Poster Action Button */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <motion.button
-            type="button"
-            onClick={handlePrint}
-            whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
-            whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
-            className="hidden sm:inline-flex items-center gap-2 rounded-full border-2 border-[#102130] bg-[#6699C0] px-4 py-1.5 font-mono text-xs font-bold text-white shadow-[3px_3px_0px_#102130] transition-all hover:-translate-y-0.5 hover:bg-[#3D6D93]"
-          >
-            <FileDown className="h-3.5 w-3.5" />
-            <span>Resume PDF</span>
-          </motion.button>
+          {resumePdfUrl ? (
+            <motion.a
+              href={resumePdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+              className="hidden sm:inline-flex items-center gap-2 rounded-full border-2 border-[#102130] bg-[#6699C0] px-4 py-1.5 font-mono text-xs font-bold text-white shadow-[3px_3px_0px_#102130] transition-all hover:-translate-y-0.5 hover:bg-[#3D6D93]"
+            >
+              <FileDown className="h-3.5 w-3.5" />
+              <span>Resume PDF</span>
+            </motion.a>
+          ) : (
+            <motion.button
+              type="button"
+              onClick={handlePrint}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+              className="hidden sm:inline-flex items-center gap-2 rounded-full border-2 border-[#102130] bg-[#6699C0] px-4 py-1.5 font-mono text-xs font-bold text-white shadow-[3px_3px_0px_#102130] transition-all hover:-translate-y-0.5 hover:bg-[#3D6D93]"
+            >
+              <FileDown className="h-3.5 w-3.5" />
+              <span>Resume PDF</span>
+            </motion.button>
+          )}
 
           <button
             type="button"
@@ -191,19 +240,38 @@ export function Navbar() {
                 </Link>
               );
             })}
-            <button
-              type="button"
-              onClick={handlePrint}
-              className="mt-1 inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#102130] bg-[#6699C0] px-4 py-2.5 font-mono text-xs font-bold text-white shadow-[3px_3px_0px_#102130]"
-            >
-              <FileDown className="h-3.5 w-3.5" />
-              <span>Resume PDF</span>
-            </button>
+            {resumePdfUrl ? (
+              <a
+                href={resumePdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="mt-1 inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#102130] bg-[#6699C0] px-4 py-2.5 font-mono text-xs font-bold text-white shadow-[3px_3px_0px_#102130]"
+              >
+                <FileDown className="h-3.5 w-3.5" />
+                <span>Resume PDF</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={handlePrint}
+                className="mt-1 inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#102130] bg-[#6699C0] px-4 py-2.5 font-mono text-xs font-bold text-white shadow-[3px_3px_0px_#102130]"
+              >
+                <FileDown className="h-3.5 w-3.5" />
+                <span>Resume PDF</span>
+              </button>
+            )}
           </nav>
         </div>
       )}
 
-      <SecretAdminModal open={adminOpen} onClose={() => setAdminOpen(false)} />
+      <SecretAdminModal
+        open={adminOpen}
+        onClose={() => {
+          setAdminOpen(false);
+          void refreshResumeUrl();
+        }}
+      />
     </header>
   );
 }
