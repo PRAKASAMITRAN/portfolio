@@ -1,0 +1,189 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String                  @id @default(cuid())
+  email              String                  @unique
+  passwordHash       String
+  name               String
+  role               String                  @default("USER")
+  resetToken         String?
+  resetTokenExpires  DateTime?
+  createdAt          DateTime                @default(now())
+  updatedAt          DateTime                @updatedAt
+
+  preferences        NotificationPreference?
+  watches            Watch[]
+  alerts             Alert[]
+  savedOpportunities SavedOpportunity[]
+  notificationLogs   NotificationLog[]
+}
+
+model NotificationPreference {
+  id                      String   @id @default(cuid())
+  userId                  String   @unique
+  user                    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  emailEnabled            Boolean  @default(true)
+  inAppEnabled            Boolean  @default(true)
+  pushEnabled             Boolean  @default(false)
+  digestMode              String   @default("IMMEDIATE") // IMMEDIATE | DAILY_DIGEST
+  quietHoursEnabled       Boolean  @default(false)
+  quietHoursStart         String   @default("22:00") // 24-hr format "HH:MM"
+  quietHoursEnd           String   @default("08:00")
+  quietHoursTimezone      String   @default("UTC")
+  semanticMatchingEnabled Boolean  @default(false)
+  minRelevanceScore       Float    @default(0.7)
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+}
+
+model Watch {
+  id                  String            @id @default(cuid())
+  userId              String
+  user                User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name                String
+  startingUrl         String
+  normalizedDomain    String
+  trackingMode        String            @default("SINGLE_PAGE") // SINGLE_PAGE | DOMAIN
+  keywords            String // Comma-separated or JSON list
+  interestDescription String?
+  checkFrequency      String            @default("SIX_HOURLY") // HOURLY | SIX_HOURLY | DAILY
+  isPaused            Boolean           @default(false)
+  lastCheckedAt       DateTime?
+  nextCheckAt         DateTime?
+  lastError           String?
+  consecutiveErrors   Int               @default(0)
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+
+  changeLogs          WatchChangeLog[]
+  alerts              Alert[]
+
+  @@index([userId])
+  @@index([normalizedDomain])
+  @@index([isPaused, nextCheckAt])
+}
+
+model WatchChangeLog {
+  id           String   @id @default(cuid())
+  watchId      String
+  watch        Watch    @relation(fields: [watchId], references: [id], onDelete: Cascade)
+  status       String // SUCCESS | FAILED | NO_CHANGE
+  pagesScanned Int      @default(1)
+  matchesFound Int      @default(0)
+  errorMessage String?
+  durationMs   Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  @@index([watchId])
+}
+
+// Global cached public page table: ensure one public page is fetched once per interval
+// even if multiple users monitor it; then matches are evaluated per-user watch.
+model MonitoredPage {
+  id               String        @id @default(cuid())
+  url              String        @unique
+  normalizedDomain String
+  contentHash      String?
+  title            String?
+  extractedText    String?
+  contentType      String?       @default("text/html") // text/html | application/pdf | application/rss+xml
+  lastFetchedAt    DateTime?
+  statusCode       Int?
+  etag             String?
+  lastModified     String?
+  error            String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  versions         PageVersion[]
+  alerts           Alert[]
+
+  @@index([normalizedDomain])
+  @@index([lastFetchedAt])
+}
+
+model PageVersion {
+  id              String        @id @default(cuid())
+  monitoredPageId String
+  monitoredPage   MonitoredPage @relation(fields: [monitoredPageId], references: [id], onDelete: Cascade)
+  contentHash     String
+  snippet         String?
+  detectedAt      DateTime      @default(now())
+
+  @@index([monitoredPageId])
+}
+
+model Alert {
+  id              String         @id @default(cuid())
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  watchId         String
+  watch           Watch          @relation(fields: [watchId], references: [id], onDelete: Cascade)
+  monitoredPageId String?
+  monitoredPage   MonitoredPage? @relation(fields: [monitoredPageId], references: [id], onDelete: SetNull)
+
+  title           String
+  sourceUrl       String
+  matchedKeyword  String
+  relevanceReason String
+  relevanceScore  Float          @default(1.0)
+  matchType       String         @default("KEYWORD") // KEYWORD | SEMANTIC_KEYWORD | AI_SEMANTIC
+  excerpt         String
+  detectedDate    DateTime       @default(now())
+  deadlineDate    DateTime?
+  isRead          Boolean        @default(false)
+  isDismissed     Boolean        @default(false)
+  status          String         @default("NEW") // NEW | SAVED | APPLIED | DISMISSED
+  userFeedback    String         @default("UNRATED") // UNRATED | RELEVANT | IRRELEVANT
+  structuredData  String? // JSON string: eligibility, stipend, location, applicationLink, role
+  fingerprint     String // Hashed string for deduplication (userId + watchId + sourceUrl + matchKey)
+
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  notificationLogs NotificationLog[]
+
+  @@unique([userId, fingerprint])
+  @@index([userId, isRead])
+  @@index([userId, status])
+  @@index([watchId])
+}
+
+model NotificationLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  alertId   String?
+  alert     Alert?   @relation(fields: [alertId], references: [id], onDelete: Cascade)
+  channel   String // IN_APP | EMAIL | PUSH
+  status    String // SENT | QUEUED_QUIET_HOURS | FAILED
+  message   String
+  sentAt    DateTime @default(now())
+
+  @@index([userId])
+  @@index([alertId])
+}
+
+model SavedOpportunity {
+  id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  alertId      String?
+  title        String
+  organization String?
+  sourceUrl    String
+  stage        String    @default("SAVED") // SAVED | APPLIED | INTERVIEW | OFFER | REJECTED
+  notes        String?
+  deadlineDate DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([userId, stage])
+}

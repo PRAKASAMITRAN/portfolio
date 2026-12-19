@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#102130"/>
+  <defs>
+    <pattern id="dots3" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#233E54"/>
+    </pattern>
+    <radialGradient id="llmGlow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#6699C0" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#102130" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#dots3)"/>
+  <rect width="1200" height="750" fill="url(#llmGlow)"/>
+  <rect x="84" y="84" width="1032" height="582" rx="18" fill="#14293B" fill-opacity="0.9" stroke="#2D4F6B" stroke-width="1.5"/>
+  <circle cx="340" cy="375" r="110" stroke="#4D789B" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="340" cy="375" r="56" stroke="#6699C0" stroke-width="2"/>
+  <circle cx="340" cy="375" r="14" fill="#D7E5EC"/>
+  <circle cx="600" cy="245" r="10" fill="#6699C0"/>
+  <circle cx="600" cy="375" r="10" fill="#D7E5EC"/>
+  <circle cx="600" cy="505" r="10" fill="#6699C0"/>
+  <line x1="396" y1="375" x2="590" y2="245" stroke="#6699C0" stroke-width="1.5" stroke-opacity="0.75"/>
+  <line x1="396" y1="375" x2="590" y2="375" stroke="#D7E5EC" stroke-width="1.5" stroke-opacity="0.75"/>
+  <line x1="396" y1="375" x2="590" y2="505" stroke="#6699C0" stroke-width="1.5" stroke-opacity="0.75"/>
+  <rect x="690" y="195" width="350" height="96" rx="12" fill="#183247" stroke="#2D4F6B"/>
+  <rect x="720" y="225" width="160" height="10" rx="3" fill="#6699C0"/>
+  <rect x="720" y="250" width="240" height="8" rx="3" fill="#2A4A64"/>
+  <rect x="690" y="327" width="350" height="96" rx="12" fill="#183247" stroke="#6699C0" stroke-opacity="0.5"/>
+  <rect x="720" y="357" width="190" height="10" rx="3" fill="#D7E5EC"/>
+  <rect x="720" y="382" width="250" height="8" rx="3" fill="#2A4A64"/>
+  <rect x="690" y="459" width="350" height="96" rx="12" fill="#183247" stroke="#2D4F6B"/>
+  <rect x="720" y="489" width="140" height="10" rx="3" fill="#6699C0"/>
+  <rect x="720" y="514" width="220" height="8" rx="3" fill="#2A4A64"/>
+</svg>

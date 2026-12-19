@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="labBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13293D"/>
+      <stop offset="100%" stop-color="#0B1926"/>
+    </linearGradient>
+    <linearGradient id="benchGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#25425C"/>
+      <stop offset="100%" stop-color="#142738"/>
+    </linearGradient>
+    <linearGradient id="tileTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D7E5EC"/>
+      <stop offset="100%" stop-color="#9BBBD2"/>
+    </linearGradient>
+    <radialGradient id="piezoGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#6699C0" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#6699C0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6699C0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Tech-Fest Lab Backdrop -->
+  <rect width="800" height="500" fill="url(#labBg)"/>
+  <g stroke="#6699C0" stroke-opacity="0.12" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/>
+    <line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/>
+    <line x1="160" y1="0" x2="160" y2="360"/>
+    <line x1="320" y1="0" x2="320" y2="360"/>
+    <line x1="480" y1="0" x2="480" y2="360"/>
+    <line x1="640" y1="0" x2="640" y2="360"/>
+  </g>
+
+  <!-- Workbench Surface -->
+  <polygon points="0,330 800,330 800,500 0,500" fill="url(#benchGrad)" stroke="#102130" stroke-width="4"/>
+
+  <!-- Piezoelectric Energy Glow on Floor Tile -->
+  <ellipse cx="268" cy="348" rx="185" ry="72" fill="url(#piezoGlow)"/>
+
+  <!-- 3D Piezo Floor Tile Platform -->
+  <!-- Base Box -->
+  <polygon points="96,356 268,418 442,356 442,380 268,444 96,380" fill="#18324A" stroke="#102130" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Top Tile Surface -->
+  <polygon points="96,356 268,296 442,356 268,418" fill="url(#tileTop)" stroke="#102130" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Glowing Piezo Sensor Discs & Energy Ripples -->
+  <ellipse cx="268" cy="356" rx="92" ry="34" stroke="#6699C0" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <ellipse cx="268" cy="356" rx="58" ry="22" fill="#6699C0" fill-opacity="0.35" stroke="#102130" stroke-width="2.5"/>
+  <ellipse cx="212" cy="354" rx="22" ry="9" fill="#D7E5EC" stroke="#3D6D93" stroke-width="2"/>
+  <ellipse cx="324" cy="354" rx="22" ry="9" fill="#D7E5EC" stroke="#3D6D93" stroke-width="2"/>
+
+  <!-- Dynamic Anime Sneaker Stepping Down on the Tile -->
+  <!-- Leg / Trouser Cuff -->
+  <path d="M188 18 L244 18 L254 196 L176 206 Z" fill="#B7A38B" stroke="#102130" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M178 190 L252 182" stroke="#102130" stroke-width="3"/>
+  <!-- Sneaker Body -->
+  <path d="M176 206 L166 292 C164 316 178 334 218 338 L352 342 C368 342 374 324 362 308 L294 268 L254 196 Z" fill="#D7E5EC" stroke="#102130" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Sneaker Sole -->
+  <path d="M168 320 L364 332 C372 344 358 354 336 354 L196 346 C172 344 164 334 168 320 Z" fill="#102130" stroke="#102130" stroke-width="3"/>
+  <!-- Sneaker Accent Stripes & Laces -->
+  <path d="M214 276 L284 282 L308 312 L202 304 Z" fill="#6699C0" stroke="#102130" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="252" y1="226" x2="282" y2="234" stroke="#102130" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="262" y1="244" x2="294" y2="252" stroke="#102130" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="274" y1="262" x2="306" y2="270" stroke="#102130" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Energy Sparks on Impact -->
+  <path d="M132 326 L154 334 M124 348 L148 348 M392 326 L372 334 M404 348 L380 348" stroke="#D7E5EC" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Wires Connecting Tile to Arduino Uno -->
+  <path d="M402 374 C448 394 470 398 512 376" stroke="#6699C0" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <path d="M388 382 C442 408 474 410 516 388" stroke="#D7E5EC" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Arduino Uno Board (Right) -->
+  <rect x="510" y="316" width="174" height="104" rx="8" fill="#1D608A" stroke="#102130" stroke-width="4"/>
+  <!-- USB Port & Power Jack -->
+  <rect x="498" y="330" width="24" height="30" rx="3" fill="#C4D4DF" stroke="#102130" stroke-width="3"/>
+  <rect x="502" y="380" width="22" height="22" rx="3" fill="#102130"/>
+  <!-- ATmega Chip -->
+  <rect x="566" y="352" width="76" height="28" rx="3" fill="#102130"/>
+  <!-- Pin Headers -->
+  <rect x="546" y="324" width="112" height="10" rx="2" fill="#102130"/>
+  <rect x="546" y="402" width="112" height="10" rx="2" fill="#102130"/>
+  <!-- Glowing Power LED -->
+  <circle cx="658" cy="346" r="5" fill="#D7E5EC"/>
+  <circle cx="658" cy="346" r="11" fill="#6699C0" opacity="0.45"/>
+
+  <!-- LED Voltage / Charge Bar Display (Top Right) -->
+  <rect x="536" y="96" width="186" height="156" rx="14" fill="#102130" stroke="#6699C0" stroke-width="3"/>
+  <!-- Lightning Bolt Icon -->
+  <polygon points="582,126 562,158 576,158 570,186 594,150 580,150" fill="#D7E5EC" stroke="#6699C0" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Charge Bars -->
+  <rect x="614" y="198" width="16" height="28" rx="3" fill="#6699C0"/>
+  <rect x="636" y="182" width="16" height="44" rx="3" fill="#6699C0"/>
+  <rect x="658" y="164" width="16" height="62" rx="3" fill="#D7E5EC"/>
+  <rect x="680" y="144" width="16" height="82" rx="3" fill="#D7E5EC"/>
+  <!-- Wire to Display -->
+  <path d="M628 316 L628 252" stroke="#6699C0" stroke-width="3.5" stroke-dasharray="5 5"/>
+</svg>

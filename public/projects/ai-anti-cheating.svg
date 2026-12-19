@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A7CA4"/>
+      <stop offset="65%" stop-color="#87B5D4"/>
+      <stop offset="100%" stop-color="#D7E5EC"/>
+    </linearGradient>
+    <linearGradient id="roomWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14293D"/>
+      <stop offset="100%" stop-color="#0E1D2B"/>
+    </linearGradient>
+    <linearGradient id="deskTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C9B29B"/>
+      <stop offset="100%" stop-color="#9A7E65"/>
+    </linearGradient>
+    <linearGradient id="screenGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B3C59"/>
+      <stop offset="100%" stop-color="#0D1E2E"/>
+    </linearGradient>
+    <radialGradient id="lampHalo" cx="0.2" cy="0.35" r="0.45">
+      <stop offset="0%" stop-color="#FFE4B5" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFE4B5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="screenLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#6699C0" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#6699C0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Room Backdrop -->
+  <rect width="800" height="500" fill="url(#roomWall)"/>
+
+  <!-- Window with Coastal Sky -->
+  <rect x="46" y="34" width="276" height="228" rx="10" fill="url(#skyBg)" stroke="#102130" stroke-width="5"/>
+  <path d="M50 212 Q125 186 205 202 T318 194 L318 258 L50 258 Z" fill="#6699C0" opacity="0.55"/>
+  <path d="M62 128 Q94 108 134 122 Q165 102 204 124 Q236 116 254 134 L62 134 Z" fill="#FFFFFF" opacity="0.72"/>
+  <line x1="184" y1="34" x2="184" y2="262" stroke="#102130" stroke-width="4"/>
+  <line x1="46" y1="148" x2="322" y2="148" stroke="#102130" stroke-width="4"/>
+
+  <!-- Warm Lamp Halo & Screen Glow -->
+  <rect width="800" height="500" fill="url(#lampHalo)"/>
+  <circle cx="430" cy="245" r="220" fill="url(#screenLight)"/>
+
+  <!-- Desk Surface -->
+  <polygon points="0,375 800,348 800,500 0,500" fill="url(#deskTop)" stroke="#102130" stroke-width="4"/>
+  <line x1="0" y1="375" x2="800" y2="348" stroke="#E8D8C8" stroke-width="2" opacity="0.5"/>
+
+  <!-- Minimalist Desk Lamp (Left) -->
+  <path d="M98 378 L142 378 L136 368 L104 368 Z" fill="#2A4A66" stroke="#102130" stroke-width="3"/>
+  <path d="M120 368 L108 265 L144 218" stroke="#102130" stroke-width="6" stroke-linecap="round"/>
+  <path d="M120 368 L108 265 L144 218" stroke="#6699C0" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M132 208 L174 228 L156 252 L118 232 Z" fill="#D7E5EC" stroke="#102130" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="152" cy="248" rx="14" ry="6" fill="#FFE6A7" opacity="0.9"/>
+
+  <!-- Anime Student Character (Right-Center, Facing Laptop) -->
+  <!-- Chair Backrest -->
+  <rect x="526" y="210" width="120" height="160" rx="18" fill="#1C354D" stroke="#102130" stroke-width="4"/>
+  <!-- Torso / Shirt -->
+  <path d="M474 368 C478 296 516 266 566 266 C618 266 648 298 656 362 Z" fill="#D7E5EC" stroke="#102130" stroke-width="4"/>
+  <path d="M510 282 L542 365 M612 284 L594 362" stroke="#9CB6C9" stroke-width="2.5"/>
+  <!-- Neck & Head -->
+  <path d="M538 242 L538 272 C538 280 568 280 570 272 L570 242 Z" fill="#C98A63" stroke="#102130" stroke-width="3.5"/>
+  <ellipse cx="536" cy="204" rx="44" ry="50" fill="#D69770" stroke="#102130" stroke-width="4"/>
+  <!-- Anime Hair -->
+  <path d="M490 202 C486 156 520 132 560 138 C594 142 604 176 592 212 C584 226 576 232 570 232 C572 210 562 186 544 178 C528 190 506 196 490 202 Z" fill="#141C26" stroke="#102130" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M500 174 Q525 156 552 164" stroke="#364C63" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Eye & Ear -->
+  <ellipse cx="512" cy="206" rx="5.5" ry="4" fill="#102130"/>
+  <circle cx="510.5" cy="205" r="1.5" fill="#FFFFFF"/>
+  <path d="M496 196 Q510 190 522 195" stroke="#102130" stroke-width="3" stroke-linecap="round"/>
+  <path d="M566 204 C576 202 578 220 566 224" fill="#C98A63" stroke="#102130" stroke-width="3"/>
+  <!-- Arm & Hand on Keyboard -->
+  <path d="M492 308 L434 344 L448 362 L512 344" fill="#D7E5EC" stroke="#102130" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="436" cy="356" rx="16" ry="9" fill="#D69770" stroke="#102130" stroke-width="3.5"/>
+
+  <!-- Sleek Laptop with AI Proctoring Screen -->
+  <!-- Laptop Base -->
+  <polygon points="274,366 462,366 488,382 252,382" fill="#9BB5C9" stroke="#102130" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Laptop Lid & Screen -->
+  <rect x="266" y="168" width="214" height="196" rx="10" fill="#1A3248" stroke="#102130" stroke-width="4"/>
+  <rect x="278" y="180" width="190" height="168" rx="6" fill="url(#screenGlow)" stroke="#6699C0" stroke-width="1.5"/>
+
+  <!-- Google Meet / AI Vision UI Inside Laptop Screen -->
+  <!-- Mini Webcam Feed on Screen -->
+  <rect x="290" y="192" width="166" height="106" rx="6" fill="#0F2436" stroke="#6699C0" stroke-width="1.5"/>
+  <!-- Face inside webcam -->
+  <circle cx="373" cy="238" r="24" fill="#D69770" stroke="#102130" stroke-width="2.5"/>
+  <path d="M349 234 C349 214 373 206 393 218 C399 224 397 236 395 238 C385 224 363 222 349 234 Z" fill="#141C26"/>
+  <path d="M343 296 C346 272 362 264 373 264 C384 264 400 272 403 296 Z" fill="#D7E5EC"/>
+  <!-- Computer Vision Face Bounding Box & Mesh -->
+  <path d="M342 212 L342 204 L352 204 M404 212 L404 204 L394 204 M342 262 L342 270 L352 270 M404 262 L404 270 L394 270" stroke="#6699C0" stroke-width="2.4" stroke-linecap="round"/>
+  <polygon points="373,216 390,236 373,258 356,236" stroke="#D7E5EC" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.85"/>
+  <!-- Gaze Vectors -->
+  <circle cx="364" cy="236" r="2.2" fill="#D7E5EC"/>
+  <circle cx="382" cy="236" r="2.2" fill="#D7E5EC"/>
+  <line x1="364" y1="236" x2="364" y2="250" stroke="#6699C0" stroke-width="1.5"/>
+  <line x1="382" y1="236" x2="382" y2="250" stroke="#6699C0" stroke-width="1.5"/>
+
+  <!-- Screen Status Pills -->
+  <rect x="290" y="308" width="78" height="24" rx="5" fill="#173854" stroke="#6699C0" stroke-width="1.2"/>
+  <circle cx="302" cy="320" r="3.5" fill="#6699C0"/>
+  <line x1="312" y1="320" x2="356" y2="320" stroke="#D7E5EC" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="376" y="308" width="80" height="24" rx="5" fill="#173854" stroke="#D7E5EC" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="388" y1="320" x2="444" y2="320" stroke="#D7E5EC" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Floating AI Proctoring Callout HUD (Top Center-Right) -->
+  <rect x="524" y="64" width="218" height="72" rx="10" fill="#102130" fill-opacity="0.88" stroke="#6699C0" stroke-width="2"/>
+  <circle cx="548" cy="90" r="7" fill="#6699C0"/>
+  <path d="M544 90 L547 93 L553 86" stroke="#102130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="566" y1="86" x2="716" y2="86" stroke="#D7E5EC" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="566" y1="102" x2="674" y2="102" stroke="#6699C0" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="544" y1="118" x2="698" y2="118" stroke="#D7E5EC" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+  <path d="M524 114 L468 184" stroke="#D7E5EC" stroke-width="1.8" stroke-dasharray="4 5"/>
+
+  <!-- Coffee Mug & Notebook on Desk -->
+  <rect x="172" y="336" width="38" height="38" rx="6" fill="#D7E5EC" stroke="#102130" stroke-width="3"/>
+  <path d="M210 344 C222 344 222 366 210 366" stroke="#102130" stroke-width="3" fill="none"/>
+  <path d="M184 328 Q180 318 188 310 M196 326 Q194 316 200 308" stroke="#D7E5EC" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+
+  <polygon points="656,374 756,368 776,396 670,404" fill="#D7E5EC" stroke="#102130" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="680" y1="382" x2="742" y2="378" stroke="#6699C0" stroke-width="2"/>
+  <line x1="684" y1="391" x2="736" y2="387" stroke="#6699C0" stroke-width="2"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" rx="48" fill="#D97757"/>
+  <circle cx="300" cy="300" r="228" fill="#EBC9B7"/>
+  <text x="300" y="138" text-anchor="middle" fill="#D97757" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" letter-spacing="4">COURSE COMPLETION</text>
+  <text x="300" y="295" text-anchor="middle" fill="#141413" font-family="Georgia, serif" font-size="68" font-weight="600">Claude 101</text>
+  <text x="300" y="365" text-anchor="middle" fill="#5A4134" font-family="system-ui, -apple-system, sans-serif" font-size="20">Presented to</text>
+  <text x="300" y="405" text-anchor="middle" fill="#141413" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" letter-spacing="1.5">PRAKASA MITRAN</text>
+  <text x="300" y="556" text-anchor="middle" fill="#FAF9F5" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="1.5">CLAUDE ACADEMY · DEC 15, 2026</text>
+</svg>

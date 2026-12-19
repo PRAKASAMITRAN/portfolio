@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="coastalSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A83AE"/>
+      <stop offset="62%" stop-color="#8CBCD9"/>
+      <stop offset="100%" stop-color="#D7E5EC"/>
+    </linearGradient>
+    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6699C0"/>
+      <stop offset="100%" stop-color="#38648A"/>
+    </linearGradient>
+    <radialGradient id="holoDome" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#D7E5EC" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#6699C0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6699C0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Coastal Mountain Sky -->
+  <rect width="800" height="500" fill="url(#coastalSky)"/>
+
+  <!-- Anime Clouds -->
+  <path d="M64 136 Q104 98 158 118 Q200 84 252 116 Q296 106 318 136 Z" fill="#FFFFFF" opacity="0.78"/>
+  <path d="M510 108 Q554 78 606 96 Q644 74 686 102 Q718 96 734 114 Z" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Distant Mountains & Ocean -->
+  <path d="M0 286 L124 222 L238 264 L368 208 L510 268 L644 214 L800 266 L800 340 L0 340 Z" fill="#467296"/>
+  <rect x="0" y="318" width="800" height="182" fill="url(#seaGrad)"/>
+  <line x1="90" y1="344" x2="210" y2="344" stroke="#D7E5EC" stroke-width="2" opacity="0.45"/>
+  <line x1="560" y1="358" x2="710" y2="358" stroke="#D7E5EC" stroke-width="2" opacity="0.4"/>
+
+  <!-- Scenic Overlook Terrace Foreground -->
+  <polygon points="0,418 800,398 800,500 0,500" fill="#1C354A" stroke="#102130" stroke-width="4"/>
+  <line x1="0" y1="382" x2="800" y2="366" stroke="#102130" stroke-width="5"/>
+  <line x1="0" y1="382" x2="800" y2="366" stroke="#D7E5EC" stroke-width="2" opacity="0.5"/>
+  <line x1="120" y1="380" x2="120" y2="416" stroke="#102130" stroke-width="5"/>
+  <line x1="680" y1="368" x2="680" y2="404" stroke="#102130" stroke-width="5"/>
+
+  <!-- Anime Traveler Character (Left-Center) -->
+  <!-- Backpack -->
+  <rect x="172" y="216" width="66" height="118" rx="18" fill="#2A4C6B" stroke="#102130" stroke-width="4"/>
+  <rect x="184" y="236" width="38" height="34" rx="8" fill="#6699C0" stroke="#102130" stroke-width="2.5"/>
+  <!-- Torso / Jacket -->
+  <path d="M214 398 L222 232 C226 206 254 198 282 204 C314 210 330 238 332 288 L322 406 Z" fill="#D7E5EC" stroke="#102130" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M258 206 L252 396" stroke="#6699C0" stroke-width="3"/>
+  <!-- Neck & Head -->
+  <rect x="252" y="168" width="28" height="36" rx="8" fill="#C98A63" stroke="#102130" stroke-width="3.5"/>
+  <ellipse cx="272" cy="144" rx="38" ry="42" fill="#D69770" stroke="#102130" stroke-width="4"/>
+  <!-- Hair -->
+  <path d="M232 146 C228 106 262 84 298 96 C322 104 324 134 310 152 C296 132 268 124 232 146 Z" fill="#141C26" stroke="#102130" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="294" cy="146" rx="4.5" ry="3.5" fill="#102130"/>
+  <path d="M286 136 Q298 132 308 136" stroke="#102130" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Extended Arm Holding Smartphone -->
+  <path d="M298 248 L392 262 L404 282 L292 288" fill="#D7E5EC" stroke="#102130" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="404" cy="274" rx="14" ry="10" fill="#D69770" stroke="#102130" stroke-width="3.5"/>
+
+  <!-- Smartphone -->
+  <rect x="394" y="218" width="38" height="72" rx="7" transform="rotate(-10 413 254)" fill="#102130" stroke="#D7E5EC" stroke-width="2.5"/>
+  <rect x="399" y="224" width="28" height="58" rx="4" transform="rotate(-10 413 254)" fill="#6699C0"/>
+
+  <!-- Holographic Geo-Fence & Digital Identity Projection (Right) -->
+  <circle cx="576" cy="212" r="142" fill="url(#holoDome)"/>
+  <!-- Projection Beams from Phone -->
+  <polygon points="424,238 510,114 668,284 426,256" fill="#D7E5EC" opacity="0.16"/>
+
+  <!-- Geo-Fence Perimeter Rings -->
+  <ellipse cx="578" cy="242" rx="126" ry="52" fill="#102130" fill-opacity="0.48" stroke="#D7E5EC" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <ellipse cx="578" cy="242" rx="78" ry="32" fill="#6699C0" fill-opacity="0.28" stroke="#6699C0" stroke-width="2"/>
+
+  <!-- Location Pin -->
+  <path d="M578 148 C558 148 544 162 544 182 C544 206 578 238 578 238 C578 238 612 206 612 182 C612 162 598 148 578 148 Z" fill="#D7E5EC" stroke="#102130" stroke-width="3.5"/>
+  <circle cx="578" cy="182" r="12" fill="#6699C0" stroke="#102130" stroke-width="2.5"/>
+
+  <!-- Floating Blockchain Digital ID Shield (Top Right) -->
+  <path d="M674 106 L724 122 L724 156 C724 186 700 206 674 216 C648 206 624 186 624 156 L624 122 Z" fill="#102130" fill-opacity="0.9" stroke="#D7E5EC" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M656 160 L669 173 L696 144" stroke="#6699C0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
