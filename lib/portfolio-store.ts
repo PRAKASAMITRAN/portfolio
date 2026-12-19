@@ -67,9 +67,13 @@ export async function readPortfolioData(): Promise<PortfolioData> {
       if (res.ok) {
         const json = (await res.json()) as { result?: string | null };
         if (json.result) {
-          return normalizePortfolioData(
-            JSON.parse(json.result) as Partial<PortfolioData>
-          );
+          let parsed: unknown = JSON.parse(json.result);
+          if (typeof parsed === 'string') {
+            parsed = JSON.parse(parsed);
+          }
+          if (parsed && typeof parsed === 'object') {
+            return normalizePortfolioData(parsed as Partial<PortfolioData>);
+          }
         }
       }
     } catch {
@@ -91,13 +95,13 @@ export async function writePortfolioData(
   const formatted = JSON.stringify(data, null, 2) + '\n';
   const upstash = getUpstashConfig();
   if (upstash) {
-    const res = await fetch(`${upstash.url}/set/${UPSTASH_KEY}`, {
+    const res = await fetch(upstash.url, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${upstash.token}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(formatted),
+      body: JSON.stringify(['SET', UPSTASH_KEY, formatted]),
     });
     if (!res.ok) {
       throw new Error('Failed to save portfolio data to Upstash Redis');
