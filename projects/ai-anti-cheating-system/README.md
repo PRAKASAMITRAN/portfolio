@@ -10,10 +10,10 @@ An AI-assisted online examination monitoring solution designed for **Google Meet
 
 ## Key Capabilities
 
-- **Google Meet & Browser-Extension Deployment:** Runs alongside active Google Meet exam sessions via a lightweight browser extension.
+- **Google Meet & Browser-Extension Deployment:** Runs alongside active Google Meet exam sessions via a lightweight Manifest V3 browser extension.
 - **Multiple Face Detection:** Identifies when more than one person appears in the candidate's camera frame.
-- **Looking-Away Behavior:** Tracks head/gaze orientation to detect sustained looking-away intervals.
-- **Mobile-Phone Presence:** Detects handheld mobile devices in the webcam feed.
+- **Looking-Away Behavior:** Tracks face/eye visibility to detect sustained looking-away intervals.
+- **Mobile-Phone Presence:** Flags handheld mobile-device detection events in the monitoring pipeline.
 - **Browser-Tab Switching:** Captures tab switches and window focus changes during an active exam session.
 - **Suspicious-Activity Flagging:** Aggregates vision and browser events into structured, timestamped flags to support proctor review and examination integrity.
 
@@ -24,13 +24,34 @@ ai-anti-cheating-system/
 ├── README.md
 ├── extension/
 │   ├── manifest.json       # Manifest V3 browser extension configuration
-│   └── background.js       # Tab-switch & Google Meet session event tracker
+│   ├── background.js       # Tab-switch & Google Meet session event tracker
+│   ├── popup.html          # Extension popup UI to inspect/clear flags
+│   └── popup.js            # Popup event-list controller
 └── vision/
-    └── monitor.py          # Computer-vision monitoring & event flagging module
+    ├── requirements.txt    # Python dependency (opencv-python)
+    └── monitor.py          # Runnable CLI for --demo simulation & webcam monitoring
 ```
 
-## Tech Stack
+## Quick Start
 
-- **Computer Vision:** Python, OpenCV / Vision Pipeline
-- **Browser Extension:** JavaScript (Manifest V3), Chrome Tabs & Windows APIs
-- **Integration Target:** Google Meet
+### 1. Run the Vision Monitor (Python)
+
+Run the built-in simulation (no external dependencies required):
+
+```bash
+python vision/monitor.py --demo
+```
+
+Or run live webcam monitoring with OpenCV:
+
+```bash
+pip install -r vision/requirements.txt
+python vision/monitor.py --camera 0 --output session-flags.json
+```
+
+### 2. Load the Browser Extension (Chrome / Edge)
+
+1. Open `chrome://extensions` (or `edge://extensions`).
+2. Enable **Developer mode**.
+3. Click **Load unpacked** and select the `extension/` folder.
+4. Open a Google Meet tab and switch tabs to see flagged events in the extension popup.

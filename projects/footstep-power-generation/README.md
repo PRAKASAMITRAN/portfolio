@@ -12,8 +12,16 @@ A footstep-based power-generation prototype built using **piezoelectric sensors*
 ## Key Highlights
 
 - **Mechanical-to-Electrical Transduction:** Piezoelectric sensor array captures pressure from footsteps and produces electrical pulses.
-- **Signal Conditioning & Sensing:** Interfaces the harvested voltage with an Arduino Uno analog input for step detection and voltage measurement.
+- **Signal Conditioning & Sensing:** Interfaces the harvested voltage with an Arduino Uno analog input (`A0`) for step detection and voltage measurement.
 - **TECHNOZARE Presentation:** Built and demonstrated as a working hardware prototype at **TECHNOZARE**, a college technical fest.
+
+## Hardware Wiring
+
+| Component | Arduino Uno Pin | Notes |
+| --- | --- | --- |
+| Piezoelectric Array (+) via Bridge Rectifier | `A0` | Use a `1 MΩ` parallel bleed resistor and `5.1 V` Zener clamp for ADC protection |
+| Piezoelectric Array (-) / Ground | `GND` | Common ground reference |
+| Status LED (built-in) | `13` | Blinks on each detected footstep pulse |
 
 ## Folder Structure
 
@@ -24,8 +32,9 @@ footstep-power-generation/
     └── footstep_power_monitor.ino  # Arduino Uno analog sensing & step counter sketch
 ```
 
-## Tech Stack
+## Quick Start (Arduino IDE)
 
-- **Microcontroller:** Arduino Uno
-- **Sensors:** Piezoelectric Transducer Array
-- **Language:** Embedded C / Arduino C++
+1. Open [footstep_power_monitor.ino](arduino/footstep_power_monitor.ino) in **Arduino IDE**.
+2. Select **Tools → Board → Arduino Uno** and choose your COM port.
+3. Click **Upload**.
+4. Open **Tools → Serial Monitor** at `9600` baud and press the piezo tile to observe step counts and voltage readings.

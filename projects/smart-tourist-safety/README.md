@@ -1,6 +1,6 @@
 # Smart Tourist Safety Monitoring & Incident Response System
 
-**Status:** Proposed Concept  
+**Status:** Proposed Concept (with Runnable Reference Prototype)  
 **Category:** System Architecture · AI · Geo-Fencing · Blockchain Digital Identity  
 **Author:** Prakasa Mitran U
 
@@ -20,13 +20,16 @@ A conceptualized tourist-safety solution combining **artificial intelligence**, 
 ```text
 smart-tourist-safety/
 ├── README.md
-└── architecture/
-    └── system-overview.md   # Conceptual architecture & incident-response flow
+├── architecture/
+│   └── system-overview.md   # Conceptual architecture & incident-response flow
+└── prototype/
+    └── safety_engine.py     # Runnable zero-dependency Python concept prototype
 ```
 
-## Conceptual Stack
+## Quick Start
 
-- **AI & Risk Scoring:** Anomaly / Distress Signal Analysis
-- **Spatial Layer:** Geo-Fencing & Location Telemetry
-- **Identity Layer:** Blockchain-Based Digital Identity
-- **Operations:** Incident-Response & Alert Management
+Run the zero-dependency Python prototype to simulate blockchain digital identity verification, geo-fence zone evaluation, and incident-response dispatch:
+
+```bash
+python prototype/safety_engine.py
+```
