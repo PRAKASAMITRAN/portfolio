@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Exam Integrity Monitor (AI-thon)",
+  "version": "1.0.0",
+  "description": "Monitors browser-tab switching and Google Meet session context for AI-assisted online examination integrity.",
+  "permissions": ["tabs", "storage"],
+  "host_permissions": ["https://meet.google.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
