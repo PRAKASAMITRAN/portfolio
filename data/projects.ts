@@ -40,7 +40,7 @@ export const projects: Project[] = [
     category: 'AI / Computer Vision',
     coverImage: '/projects/ai-anti-cheating.svg',
     liveUrl: '',
-    repoUrl: 'https://github.com/PRAKASAMITRAN/portfolio/tree/main/projects/ai-anti-cheating-system',
+    repoUrl: 'https://github.com/PRAKASAMITRAN/ai-anti-cheating-system',
     badge: '1st Prize · AI-thon',
     slides: [
       {
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     category: 'IoT / Hardware',
     coverImage: '/projects/footstep-power.svg',
     liveUrl: '',
-    repoUrl: 'https://github.com/PRAKASAMITRAN/portfolio/tree/main/projects/footstep-power-generation',
+    repoUrl: 'https://github.com/PRAKASAMITRAN/footstep-power-generation',
     badge: 'TECHNOZARE Showcase',
     slides: [
       {
@@ -119,7 +119,7 @@ export const projects: Project[] = [
     category: 'System Concept',
     coverImage: '/projects/smart-tourist-safety.svg',
     liveUrl: '',
-    repoUrl: 'https://github.com/PRAKASAMITRAN/portfolio/tree/main/projects/smart-tourist-safety',
+    repoUrl: 'https://github.com/PRAKASAMITRAN/smart-tourist-safety',
     badge: 'System Architecture',
     slides: [
       {
